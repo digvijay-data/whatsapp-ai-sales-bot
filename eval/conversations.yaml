@@ -1,0 +1,53 @@
+# End-to-end conversations. Each turn is text, or "#<button id>" for a tapped button.
+# `expect` is checked after the last turn: success means the customer got what they came for.
+- name: hinglish order with COD
+  turns: ["hi", "aadha kilo kaju katli aur 10 samose bhej do", "#checkout", "226010", "B-42 Vipul Khand, Gomti Nagar", "#slot:s2", "#pay:cod", "#confirm"]
+  expect: {orders: 1, total: 750, payment: cod, status: confirmed, stage: customer}
+- name: english order typed end to end without buttons
+  turns: ["hello", "I want 1 kg gulab jamun", "checkout", "my pincode is 226016", "House 12, Sector C, Indira Nagar", "3", "cash", "yes"]
+  expect: {orders: 1, total: 420, payment: cod}
+- name: browse with buttons and pay by UPI
+  turns: ["menu", "#cat:gifting", "#prod:GB01", "#add:GB01:2", "#checkout", "226001", "Flat 5, Hazratganj Market lane", "#slot:s3", "#pay:upi", "#confirm"]
+  expect: {orders: 1, total: 1798, payment: upi, status: awaiting_payment}
+- name: below minimum order gets nudged, then adds more
+  turns: ["5 samosa", "#checkout", "#prod:KK01", "#add:KK01:0.5", "#checkout", "226018", "22 Aliganj Sector H near park", "#slot:s1", "#pay:cod", "#confirm"]
+  expect: {orders: 1, total: 650}
+- name: question in the middle of checkout
+  turns: ["1 kg besan laddoo", "#checkout", "226012", "delivery charge kitna hai?", "Plot 9, Ashiyana Colony, Sector K", "#slot:s4", "#pay:cod", "haan"]
+  expect: {orders: 1, total: 520}
+- name: undeliverable pincode then pickup
+  turns: ["2 kg soan papdi", "#checkout", "226030", "pickup", "#slot:s1", "#pay:cod", "#confirm"]
+  expect: {orders: 1, total: 640}
+- name: price question then order by quantity reply
+  turns: ["rasgulla kitne ka hai", "1 kg", "#checkout", "226005", "45 Alambagh Bus stand road", "#slot:s2", "#pay:cod", "#confirm"]
+  expect: {orders: 1, total: 400}
+- name: repeat customer reorders in three taps
+  setup_turns: ["1 kg kaju katli", "#checkout", "226010", "B-42 Vipul Khand, Gomti Nagar", "#slot:s2", "#pay:cod", "#confirm"]
+  turns: ["hi", "#repeat", "#checkout", "#addr:saved", "#slot:s3", "#pay:cod", "#confirm"]
+  expect: {orders: 2, total: 1100}
+- name: track order by number
+  setup_turns: ["1 kg kalakand", "#checkout", "226007", "7 Mahanagar Extension road", "#slot:s1", "#pay:cod", "#confirm"]
+  turns: ["where is my order AS1001"]
+  expect: {orders: 1, reply_contains: "AS1001"}
+- name: cancel an order
+  setup_turns: ["2 kg rasgulla", "#checkout", "226002", "11 Charbagh station road", "#slot:s3", "#pay:cod", "#confirm"]
+  turns: ["cancel my order", "#cancel_yes:AS1001"]
+  expect: {orders: 1, status: cancelled}
+- name: bulk enquiry becomes a hot lead and goes to sales
+  turns: ["namaste", "shaadi ke liye 40 kg mithai chahiye, rate kya hoga"]
+  expect: {orders: 0, handoff: true, tier: hot, stage: sales_qualified}
+- name: complaint is escalated
+  turns: ["the gulab jamun i got yesterday were sour"]
+  expect: {orders: 0, handoff: true}
+- name: customer asks for a person
+  turns: ["talk to human"]
+  expect: {handoff: true}
+- name: faq answered without hand-off
+  turns: ["kya aap sunday ko khule rehte ho"]
+  expect: {handoff: false, reply_contains: "Sundays"}
+- name: out-of-scope question offers the team instead of guessing
+  turns: ["do you have a franchise opportunity"]
+  expect: {handoff: false, orders: 0, reply_contains: "team"}
+- name: clear cart then start over
+  turns: ["1 kg mathri", "clear cart", "2 kg aloo bhujia", "#checkout", "226021", "Vikas Nagar sector 4 house 18", "#slot:s1", "#pay:cod", "#confirm"]
+  expect: {orders: 1, total: 560}

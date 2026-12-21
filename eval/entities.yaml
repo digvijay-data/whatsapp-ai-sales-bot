@@ -1,0 +1,49 @@
+# Order sentences with the cart they should produce (sku: qty). kg items in kg, pc items in pieces.
+- text: "1 kg kaju katli"
+  items: {KK01: 1}
+- text: "aadha kilo gulab jamun aur 10 samose"
+  items: {GL01: 0.5, SM01: 10}
+- text: "500g soan papdi, 250 gm kalakand"
+  items: {SP01: 0.5, KC01: 0.25}
+- text: "paav kilo peda"
+  items: {MP01: 0.25}
+- text: "dedh kilo besan ke laddu"
+  items: {BL01: 1.5}
+- text: "2 gift box"
+  items: {GB01: 2}
+- text: "ek mithai ka dabba"
+  items: {GB02: 1}
+- text: "20 kachori and 5 samosa"
+  items: {KC02: 20, SM01: 5}
+- text: "3kg rasgula"
+  items: {RG01: 3}
+- text: "1 kg motichoor ladoo + 1 kg aloo bhujia"
+  items: {ML01: 1, AL01: 1}
+- text: "i want 750 grams of kaju barfi"
+  items: {KK01: 0.75}
+- text: "two kg khatta meetha"
+  items: {KM01: 2}
+- text: "half kg sugar free barfi"
+  items: {SF01: 0.5}
+- text: "do kilo rusk bhej do"
+  items: {RU01: 2}
+- text: "1kg nankhatai & 1kg mathri"
+  items: {NC01: 1, MT01: 1}
+- text: "10 samose bhej do"
+  items: {SM01: 10}
+- text: "kaju katri 2 kg"
+  items: {KK01: 2}
+- text: "5 assorted mithai box for diwali"
+  items: {GB02: 5}
+- text: "ek kilo kalakhand aur aadha kilo rasgulle"
+  items: {KC01: 1, RG01: 0.5}
+- text: "1.5 kg gulab jamoon"
+  items: {GL01: 1.5}
+- text: "250 g atta cookies"
+  items: {AC01: 0.25}
+- text: "teen kilo soan papdi"
+  items: {SP01: 3}
+- text: "aloo bhujiya 400 gm"
+  items: {AL01: 0.5}
+- text: "4 kachodi"
+  items: {KC02: 4}

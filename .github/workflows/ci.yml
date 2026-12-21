@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests (includes the evaluation quality gate)
+        run: pytest -q
+      - name: Evaluation report
+        run: python -m wabot.evaluate --min-heldout-accuracy 0.80 --min-e2e 1.0
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: wabot
+          POSTGRES_PASSWORD: wabot
+          POSTGRES_DB: wabot
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U wabot" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://wabot:wabot@localhost:5432/wabot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Conversation engine and lead tests on Postgres
+        run: pytest -q tests/test_engine.py tests/test_leads.py tests/test_llm.py
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t whatsapp-ai-sales-bot .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name bot -p 8000:8000 -e ADMIN_API_KEY=ci whatsapp-ai-sales-bot
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/simulate -H "X-Admin-Key: ci" -H "Content-Type: application/json" \
+            -d '{"text": "1 kg kaju katli"}' | grep -q "Kaju Katli"
+          docker logs bot | tail -5

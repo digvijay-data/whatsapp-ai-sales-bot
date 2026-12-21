@@ -1,0 +1,37 @@
+# Production-like stack: Postgres + webhook API + owner dashboard.
+#   cp .env.example .env   (fill in WhatsApp + optional Anthropic keys)
+#   docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: wabot
+      POSTGRES_PASSWORD: wabot
+      POSTGRES_DB: wabot
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wabot"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://wabot:wabot@db:5432/wabot
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  dashboard:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://wabot:wabot@db:5432/wabot
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports: ["8501:8501"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:

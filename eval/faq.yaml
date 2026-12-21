@@ -1,0 +1,51 @@
+# Customer questions and the knowledge-base section that answers them ("none" = not covered, the bot should not answer).
+- {q: "cash on delivery available?", expect: "payments#payment-methods"}
+- {q: "phonepe se payment ho jayega", expect: "payments#payment-methods"}
+- {q: "can i pay by credit card", expect: "payments#payment-methods"}
+- {q: "paise kat gaye lekin order confirm nahi hua", expect: "payments#payment-confirmation"}
+- {q: "how long does upi verification take", expect: "payments#payment-confirmation"}
+- {q: "when will i get my refund", expect: "payments#refunds"}
+- {q: "refund kitne din me", expect: "payments#refunds"}
+- {q: "do you deliver in mahanagar", expect: "delivery#delivery-areas"}
+- {q: "which areas do you deliver to", expect: "delivery#delivery-areas"}
+- {q: "kya aap kanpur bhejte ho", expect: "delivery#delivery-areas"}
+- {q: "delivery charge kitna hai", expect: "delivery#delivery-charges-and-minimum-order"}
+- {q: "minimum order value for delivery", expect: "delivery#delivery-charges-and-minimum-order"}
+- {q: "is delivery free", expect: "delivery#delivery-charges-and-minimum-order"}
+- {q: "same day delivery milegi", expect: "delivery#delivery-time-and-slots"}
+- {q: "what delivery slots are there", expect: "delivery#delivery-time-and-slots"}
+- {q: "aaj shaam tak aa jayega kya", expect: "delivery#delivery-time-and-slots"}
+- {q: "can i pick up from the shop myself", expect: "delivery#store-pickup"}
+- {q: "khud aake le sakta hu", expect: "delivery#store-pickup"}
+- {q: "how do i order on whatsapp", expect: "orders#how-to-order-on-whatsapp"}
+- {q: "can i change my order after confirming", expect: "orders#cancel-or-change-an-order"}
+- {q: "order cancel karne ka charge hai kya", expect: "orders#cancel-or-change-an-order"}
+- {q: "how do i track my order", expect: "orders#order-tracking"}
+- {q: "damaged sweets return policy", expect: "orders#damaged-or-wrong-items"}
+- {q: "galat item aa gaya toh kya kare", expect: "orders#damaged-or-wrong-items"}
+- {q: "do you do corporate gifting with logo", expect: "orders#bulk-wedding-and-corporate-orders"}
+- {q: "shaadi ke liye special rate", expect: "orders#bulk-wedding-and-corporate-orders"}
+- {q: "do you use desi ghee", expect: "products#ghee-and-ingredients"}
+- {q: "is your mithai eggless", expect: "products#ghee-and-ingredients"}
+- {q: "kya mithai mein artificial colour hota hai", expect: "products#ghee-and-ingredients"}
+- {q: "which oil do you fry namkeen in", expect: "products#ghee-and-ingredients"}
+- {q: "how many days do rasgulla last", expect: "products#shelf-life-and-storage"}
+- {q: "should i keep kalakand in the fridge", expect: "products#shelf-life-and-storage"}
+- {q: "namkeen kitne din tak theek rahega", expect: "products#shelf-life-and-storage"}
+- {q: "i am allergic to nuts which sweets are safe", expect: "products#allergens"}
+- {q: "does namkeen have gluten", expect: "products#allergens"}
+- {q: "sugar free mithai milti hai", expect: "products#sugar-free-and-diabetic-options"}
+- {q: "is anjeer barfi ok for diabetics", expect: "products#sugar-free-and-diabetic-options"}
+- {q: "jain samosa bina pyaz ke", expect: "products#jain-and-no-onion-garlic-food"}
+- {q: "what are your shop timings", expect: "store#shop-timings-and-location"}
+- {q: "shop kahan hai", expect: "store#shop-timings-and-location"}
+- {q: "are you open on sunday", expect: "store#shop-timings-and-location"}
+- {q: "holi pe gujiya milegi", expect: "store#festival-specials"}
+- {q: "when should i prebook diwali boxes", expect: "store#festival-specials"}
+- {q: "how can i talk to a person", expect: "store#talk-to-a-person"}
+- {q: "do you have a franchise opportunity", expect: none}
+- {q: "what is the weather today", expect: none}
+- {q: "do you sell pizza", expect: none}
+- {q: "kya aap job dete ho", expect: none}
+- {q: "who won the cricket match", expect: none}
+- {q: "can you write my homework", expect: none}

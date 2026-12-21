@@ -1,0 +1,106 @@
+{
+  "intents_dev": {
+    "n": 63,
+    "accuracy": 0.9683,
+    "macro_f1": 0.9659,
+    "errors": [
+      {
+        "text": "namkeen mein kya hai",
+        "expected": "menu",
+        "got": "price_query"
+      },
+      {
+        "text": "mere cart mein kya hai",
+        "expected": "view_cart",
+        "got": "menu"
+      }
+    ]
+  },
+  "intents_heldout": {
+    "n": 62,
+    "accuracy": 0.871,
+    "macro_f1": 0.8735,
+    "errors": [
+      {
+        "text": "yo",
+        "expected": "greeting",
+        "got": "faq"
+      },
+      {
+        "text": "what gift boxes do you have",
+        "expected": "menu",
+        "got": "order"
+      },
+      {
+        "text": "what have i added so far",
+        "expected": "view_cart",
+        "got": "menu"
+      },
+      {
+        "text": "place the order",
+        "expected": "checkout",
+        "got": "order"
+      },
+      {
+        "text": "where is my sweets delivery",
+        "expected": "order_status",
+        "got": "faq"
+      },
+      {
+        "text": "mera parcel nikla kya",
+        "expected": "order_status",
+        "got": "view_cart"
+      },
+      {
+        "text": "i need help from your team",
+        "expected": "human",
+        "got": "faq"
+      },
+      {
+        "text": "kaju katli was not fresh",
+        "expected": "complaint",
+        "got": "faq"
+      }
+    ]
+  },
+  "entities": {
+    "n": 24,
+    "exact_cart_accuracy": 1.0,
+    "errors": []
+  },
+  "faq": {
+    "n_answerable": 44,
+    "n_out_of_scope": 6,
+    "hit_at_1": 0.9091,
+    "hit_at_3": 0.9545,
+    "mrr": 0.928,
+    "answer_rate": 0.9773,
+    "abstain_rate_out_of_scope": 0.6667,
+    "errors": [
+      {
+        "q": "paise kat gaye lekin order confirm nahi hua",
+        "expected": "payments#payment-confirmation",
+        "got": [
+          "orders#cancel-or-change-an-order"
+        ]
+      },
+      {
+        "q": "kya aap kanpur bhejte ho",
+        "expected": "delivery#delivery-areas",
+        "got": [
+          "delivery#delivery-charges-and-minimum-order"
+        ]
+      }
+    ]
+  },
+  "e2e": {
+    "n": 16,
+    "task_success_rate": 1.0,
+    "avg_turns_to_order": 8.5,
+    "failures": []
+  },
+  "latency": {
+    "p50_ms": 3.7,
+    "p95_ms": 4.8
+  }
+}

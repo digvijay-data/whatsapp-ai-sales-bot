@@ -1,0 +1,63 @@
+text,intent
+yo,greeting
+good morning bhaiya,greeting
+hello is anyone there,greeting
+namaskar ji,greeting
+hey there annapurna sweets,greeting
+can i see what you have,menu
+items ki list bhej do,menu
+bakery mein kya milta hai,menu
+show me all sweets,menu
+what gift boxes do you have,menu
+motichoor ladoo kitne ka hai,price_query
+cost of 1 kg kalakand,price_query
+nankhatai ka bhav kya chal raha hai,price_query
+kachori ka price kya hai,price_query
+what do you charge for malai peda,price_query
+3 kg rasgulla bhejna,order
+20 kachori and 10 samosa please,order
+ek dabba soan papdi,order
+can i get 1kg aloo bhujia,order
+pav kilo kalakand chahiye,order
+order 2 dry fruit boxes,order
+i'd like 500 gm motichoor laddoo,order
+what have i added so far,view_cart
+cart me kitna hua,view_cart
+see my cart,view_cart
+ready to pay,checkout
+place the order,checkout
+haan bas itna hi checkout karo,checkout
+empty the cart,clear_cart
+sab cancel karke dobara shuru karo cart,clear_cart
+where is my sweets delivery,order_status
+order kab pahunchega,order_status
+track order AS1013,order_status
+mera parcel nikla kya,order_status
+cancel AS1007,cancel_order
+please cancel my sweets order,cancel_order
+order nahi chahiye ab,cancel_order
+do you deliver to aliganj,faq
+upi accept karte ho,faq
+what time do you open on sunday,faq
+how many days does besan laddoo stay fresh,faq
+is there egg in your cookies,faq
+delivery ka kitna lagta hai,faq
+refund kaise milega,faq
+do you have jain sweets,faq
+kya same day delivery hoti hai,faq
+let me talk to a real human,human
+manager ko bulao,human
+mujhe aapke staff se baat karni hai,human
+i need help from your team,human
+we want 100 hampers with our logo,bulk_order
+birthday party ke liye 15 kg mithai,bulk_order
+wholesale price for namkeen,bulk_order
+order for my daughter's wedding 500 guests,bulk_order
+kaju katli was not fresh,complaint
+order mein ek item kam tha,complaint
+very disappointed with the taste,complaint
+the delivery guy misbehaved,complaint
+thanks ji,thanks
+great,thanks
+shukriya bhai,thanks
+ok thank you so much,thanks

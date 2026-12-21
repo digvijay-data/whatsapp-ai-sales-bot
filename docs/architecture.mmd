@@ -1,0 +1,21 @@
+flowchart LR
+    C["📱 Customer on WhatsApp<br/>(English / Hinglish)"] -->|message, button tap| M["Meta WhatsApp<br/>Cloud API"]
+    M -->|"webhook POST<br/>X-Hub-Signature-256"| W["FastAPI /webhook<br/>verify · dedupe · 200 OK fast"]
+    W --> E{{"Conversation engine<br/>state machine in DB"}}
+    E --> N["NLU<br/>TF-IDF + LogReg intents<br/>fuzzy products · qty · pincode"]
+    N -.->|"unsure (conf < 0.6)"| L["Claude (optional)<br/>structured intent + items"]
+    E --> R["FAQ RAG<br/>BM25 + Hinglish synonyms<br/>over shop knowledge base"]
+    R -.->|grounded Hinglish answer| L
+    E --> O["Cart · checkout<br/>pincode → address → slot → COD / UPI link"]
+    E --> H["Hand-off<br/>bulk · complaint · 'talk to team'"]
+    E --> S[("Postgres / SQLite<br/>contacts · messages · orders · leads · outbox")]
+    S --> X["Outbox dispatcher<br/>retries"]
+    X --> G["Google Sheets"]
+    X --> K["CRM webhook<br/>HubSpot · Zoho · n8n · Make"]
+    X --> V["CSV"]
+    E -->|replies| SND["Sender<br/>text · buttons · lists"]
+    SND --> M
+    H -->|alert| OW["📲 Shop owner<br/>WhatsApp"]
+    O -->|new order alert| OW
+    S --> D["Streamlit dashboard<br/>funnel · leads · orders · inbox · bot quality"]
+    D -->|status update / agent reply| SND

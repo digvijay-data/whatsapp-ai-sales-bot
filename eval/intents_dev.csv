@@ -1,0 +1,64 @@
+text,intent
+hello bhai,greeting
+hi good afternoon,greeting
+namaste ji,greeting
+heyy,greeting
+assalamualaikum,greeting
+what sweets do you sell,menu
+menu card please,menu
+kya kya items hai aapke yahan,menu
+namkeen mein kya hai,menu
+please share your catalogue,menu
+gulab jamun kitne rupaye kilo,price_query
+rate of kaju katli please,price_query
+how much does the gift box cost,price_query
+samose ka rate,price_query
+besan ladoo kitne ka milega,price_query
+what's the price for rasgulla,price_query
+2 kg gulab jamun chahiye,order
+please send 15 samosa,order
+i need half kg kaju katli,order
+1 kg soan papdi and 1 kg mathri,order
+mujhe mithai order karni hai,order
+add 1 assorted mithai box,order
+want to buy 2 kg namkeen mixture,order
+show cart,view_cart
+mere cart mein kya hai,view_cart
+how much is my total,view_cart
+proceed to checkout,checkout
+bas yahi chahiye order kar do,checkout
+i am done adding items,checkout
+cart clear kar do,clear_cart
+remove all items from cart,clear_cart
+order ka status batao,order_status
+when will my order arrive,order_status
+abhi tak delivery nahi hui,order_status
+is my order out for delivery,order_status
+cancel the order please,cancel_order
+mera order cancel kar dijiye,cancel_order
+i don't need the sweets now cancel it,cancel_order
+do you deliver in indira nagar,faq
+delivery free hai kya,faq
+paytm se pay kar sakte hai,faq
+dukaan kitne baje band hoti hai,faq
+rasgulla fridge me rakhna hai kya,faq
+are your sweets made in desi ghee,faq
+can i collect the order myself,faq
+kya aap lucknow ke bahar bhejte ho,faq
+any diabetic friendly sweets,faq
+i want to speak to someone,human
+please connect me to your staff,human
+kisi se baat karwa do,human
+call back please,human
+need 300 boxes for diwali corporate gifts,bulk_order
+shaadi ke liye mithai ka bada order,bulk_order
+bulk rates for 25 kg kaju katli,bulk_order
+event catering order for 150 guests,bulk_order
+the rasgulla smelled bad,complaint
+mujhe galat mithai mili,complaint
+box was crushed when it arrived,complaint
+paise kat gaye order confirm nahi hua,complaint
+thank u,thanks
+thanks a lot,thanks
+ok ji,thanks
+dhanyawad bhaiya,thanks
