@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 .env
 *.db
-data/
+/data/
 service-account.json
 .pytest_cache/
 .ruff_cache/

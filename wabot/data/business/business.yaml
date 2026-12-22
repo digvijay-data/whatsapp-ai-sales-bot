@@ -1,0 +1,233 @@
+# Business profile for the demo shop. Swap this file (and kb/) to onboard a new client.
+# Everything the bot says about prices, delivery and payment comes from here, so the
+# LLM never has to "remember" a price.
+name: Annapurna Sweets & Namkeen
+short_name: Annapurna
+city: Lucknow
+tagline: Pure desi ghee mithai and fresh namkeen since 1998
+phone_display: "+91 98XXX XXXXX"
+hours: "9:00 AM to 10:00 PM, all days"
+currency: "₹"
+
+delivery:
+  fee: 40
+  free_above: 499
+  min_order: 199
+  # Pincodes we deliver to, with the area name shown to the customer
+  pincodes:
+    "226001": Hazratganj
+    "226002": Charbagh
+    "226003": Aminabad
+    "226004": Chowk
+    "226005": Alambagh
+    "226007": Mahanagar
+    "226010": Gomti Nagar
+    "226012": Ashiyana
+    "226016": Indira Nagar
+    "226018": Aliganj
+    "226020": Jankipuram
+    "226021": Vikas Nagar
+    "226022": Aliganj Extension
+    "226024": Kapoorthala
+    "226028": Gomti Nagar Extension
+  slots:
+    - id: s1
+      label: "Today 4-6 PM"
+    - id: s2
+      label: "Today 7-9 PM"
+    - id: s3
+      label: "Tomorrow 10 AM-12 PM"
+    - id: s4
+      label: "Tomorrow 4-6 PM"
+
+payment:
+  upi_id: annapurnasweets@upi
+  payee_name: Annapurna Sweets
+  methods: [cod, upi]
+
+owner:
+  name: Shop manager
+  # In live mode the owner gets order and hand-off alerts on this WhatsApp number (env OWNER_WA_ID overrides)
+  wa_id: "919800000000"
+
+categories:
+  mithai: "🍬 Mithai"
+  namkeen: "🥨 Namkeen"
+  bakery: "🍪 Bakery & Cookies"
+  gifting: "🎁 Gift Boxes"
+
+# unit: kg items are priced per kg and sold in 250 g steps; pc items per piece/box.
+# shelf_life_days is at room temperature (≤ 25°C) unless `storage` says fridge.
+products:
+  - sku: KK01
+    name: Kaju Katli
+    category: mithai
+    price: 1100
+    unit: kg
+    aliases: [kaju katli, kaju barfi, kaju ki barfi, kaju katri, cashew barfi, kaju]
+    shelf_life_days: 10
+    storage: room
+    allergens: [cashew, milk]
+    pairs_with: GB01
+  - sku: GL01
+    name: Gulab Jamun
+    category: mithai
+    price: 380
+    unit: kg
+    aliases: [gulab jamun, gulabjamun, gulab jamoon, jamun]
+    shelf_life_days: 4
+    storage: fridge
+    allergens: [milk, gluten]
+  - sku: RG01
+    name: Rasgulla
+    category: mithai
+    price: 360
+    unit: kg
+    aliases: [rasgulla, rasgula, rosogolla, rasagola]
+    shelf_life_days: 3
+    storage: fridge
+    allergens: [milk]
+  - sku: SP01
+    name: Soan Papdi
+    category: mithai
+    price: 320
+    unit: kg
+    aliases: [soan papdi, son papdi, sohan papdi, soanpapdi]
+    shelf_life_days: 60
+    storage: room
+    allergens: [gluten, milk]
+  - sku: ML01
+    name: Motichoor Laddoo
+    category: mithai
+    price: 480
+    unit: kg
+    aliases: [motichoor laddoo, motichur ladoo, motichoor ladoo, laddoo, ladoo, laddu]
+    shelf_life_days: 7
+    storage: room
+    allergens: [gluten, milk]
+  - sku: BL01
+    name: Besan Laddoo
+    category: mithai
+    price: 520
+    unit: kg
+    aliases: [besan laddoo, besan ladoo, besan ke laddu, besan laddu]
+    shelf_life_days: 15
+    storage: room
+    allergens: [gluten, milk]
+  - sku: MP01
+    name: Malai Peda
+    category: mithai
+    price: 560
+    unit: kg
+    aliases: [malai peda, peda, pedha, doodh peda]
+    shelf_life_days: 5
+    storage: fridge
+    allergens: [milk]
+  - sku: KC01
+    name: Kalakand
+    category: mithai
+    price: 600
+    unit: kg
+    aliases: [kalakand, kalakhand, milk cake]
+    shelf_life_days: 4
+    storage: fridge
+    allergens: [milk]
+  - sku: SF01
+    name: Sugar-free Anjeer Barfi
+    category: mithai
+    price: 1250
+    unit: kg
+    aliases: [sugar free, sugarfree, anjeer barfi, anjir barfi, diabetic sweet, sugar free mithai]
+    shelf_life_days: 12
+    storage: room
+    allergens: [cashew, almond]
+  - sku: AL01
+    name: Aloo Bhujia
+    category: namkeen
+    price: 280
+    unit: kg
+    aliases: [aloo bhujia, alu bhujia, bhujia, aloo bhujiya]
+    shelf_life_days: 90
+    storage: room
+    allergens: [gluten]
+  - sku: KM01
+    name: Khatta Meetha Mixture
+    category: namkeen
+    price: 260
+    unit: kg
+    aliases: [khatta meetha, khatta mitha, mixture, namkeen mix, mix namkeen]
+    shelf_life_days: 90
+    storage: room
+    allergens: [peanut, gluten]
+  - sku: SM01
+    name: Samosa
+    category: namkeen
+    price: 20
+    unit: pc
+    aliases: [samosa, samose, samosas]
+    shelf_life_days: 1
+    storage: room
+    allergens: [gluten]
+  - sku: KC02
+    name: Kachori
+    category: namkeen
+    price: 25
+    unit: pc
+    aliases: [kachori, kachauri, khasta kachori, kachodi]
+    shelf_life_days: 1
+    storage: room
+    allergens: [gluten]
+  - sku: MT01
+    name: Mathri
+    category: namkeen
+    price: 300
+    unit: kg
+    aliases: [mathri, mathari, mathi]
+    shelf_life_days: 45
+    storage: room
+    allergens: [gluten]
+  - sku: NC01
+    name: Nankhatai
+    category: bakery
+    price: 420
+    unit: kg
+    aliases: [nankhatai, nan khatai, nankatai]
+    shelf_life_days: 30
+    storage: room
+    allergens: [gluten, milk]
+  - sku: AC01
+    name: Atta Jaggery Cookies
+    category: bakery
+    price: 480
+    unit: kg
+    aliases: [atta cookies, jaggery cookies, gud cookies, gur biscuit, cookies, biscuit]
+    shelf_life_days: 45
+    storage: room
+    allergens: [gluten, milk]
+  - sku: RU01
+    name: Rusk
+    category: bakery
+    price: 180
+    unit: kg
+    aliases: [rusk, toast, cake rusk]
+    shelf_life_days: 60
+    storage: room
+    allergens: [gluten, milk]
+  - sku: GB01
+    name: Premium Dry Fruit Gift Box (500 g)
+    category: gifting
+    price: 899
+    unit: pc
+    aliases: [gift box, dry fruit box, dry fruits, gift pack, diwali box, gift hamper, hamper]
+    shelf_life_days: 60
+    storage: room
+    allergens: [cashew, almond, pistachio]
+  - sku: GB02
+    name: Assorted Mithai Box (1 kg)
+    category: gifting
+    price: 650
+    unit: pc
+    aliases: [mithai box, assorted box, mix mithai, mixed sweets box, sweet box, mithai ka dabba]
+    shelf_life_days: 5
+    storage: room
+    allergens: [milk, cashew, gluten]

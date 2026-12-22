@@ -1,0 +1,231 @@
+# Seed utterances for the intent classifier (English + Hinglish, the way people really type on WhatsApp).
+# The evaluation sets in eval/ are written separately and never used for training.
+greeting:
+- hi
+- hello
+- hey
+- hii bhaiya
+- namaste
+- good morning
+- helo
+- hello ji
+- hi there
+- salaam
+- ram ram
+- hey annapurna
+- good evening sir
+- hlo
+- start
+- namaskar
+menu:
+- menu
+- show menu
+- what do you have
+- kya kya milta hai
+- menu bhejo
+- catalogue dikhao
+- list of sweets
+- products dikhao
+- aapke paas kya kya hai
+- show me the namkeen
+- mithai ki list
+- which sweets are available
+- kaun kaun si mithai hai
+- browse
+- send catalog
+- what items do you sell
+- rate list bhejo
+- price list please
+- bakery items kya hai
+- mithai mein kya kya hai
+- what namkeen options
+price_query:
+- kaju katli ka rate kya hai
+- price of gulab jamun
+- how much is soan papdi
+- rasgulla kitne ka hai
+- samosa kitne ka
+- laddoo ka bhav
+- what is the cost of kalakand
+- kaju katli kitne rupees kilo
+- besan laddoo price
+- gift box ka price batao
+- peda kya rate
+- how much for 1 kg kaju katli
+- mathri ka daam
+- rate of aloo bhujia
+- kitne ka hai
+- cost per kg
+- malai peda kitne ka diya
+- price batao
+order:
+- 1 kg kaju katli
+- mujhe 2 kg rasgulla chahiye
+- i want to order gulab jamun
+- 10 samosa bhej do
+- order 500g soan papdi
+- aadha kilo kaju katli aur 1 kg laddoo
+- add 2 gift box
+- kaju katli order karna hai
+- send 1 kg besan laddoo
+- i want 20 kachori
+- book 3 mithai box
+- mujhe order dena hai
+- place an order
+- order karna hai
+- 250 gram peda daal do
+- ek kilo kalakand
+- add rusk to cart
+- buy aloo bhujia 1kg
+- i would like to buy sweets
+- 5 samose aur 5 kachori
+view_cart:
+- show my cart
+- cart dikhao
+- what is in my cart
+- mera cart
+- view cart
+- kya kya add hua hai
+- my basket
+- cart
+- total kitna hua
+- order summary dikhao
+- what's my total
+- bill kitna bana
+- how much do i have to pay
+checkout:
+- checkout
+- place order now
+- bas itna hi
+- confirm my order
+- done, proceed
+- aage badho
+- proceed to pay
+- order final karo
+- thats all
+- buy now
+- payment kar deta hun
+- ho gaya bas
+- i'm done
+- that's it, order it
+- bas order kar do
+- finish my order
+clear_cart:
+- clear cart
+- empty my cart
+- cart khali karo
+- remove everything
+- sab hata do
+- start again
+- cart delete karo
+- reset cart
+order_status:
+- where is my order
+- mera order kahan hai
+- order status
+- track my order
+- kab tak aayega
+- order abhi tak nahi aaya
+- delivery kab hogi mere order ki
+- status of AS1042
+- my order is late
+- order kidhar pahuncha
+- has my order been dispatched
+- kitna time lagega order aane mein
+cancel_order:
+- cancel my order
+- order cancel karo
+- i want to cancel
+- mujhe order nahi chahiye
+- cancel kar do
+- please cancel order AS1042
+- order radd karo
+- dont want the order anymore
+faq:
+- do you deliver to gomti nagar
+- delivery charges kitne hai
+- is cod available
+- can i pay by upi
+- kya aap ghee me banate ho
+- shop kab khulti hai
+- what are your timings
+- kaju katli kitne din chalegi
+- is it eggless
+- do you have sugar free sweets
+- minimum order kitna hai
+- store kahan hai
+- free delivery kab milti hai
+- refund kitne din me aata hai
+- does soan papdi contain nuts
+- can i pick up from the shop
+- same day delivery possible
+- jain food milta hai
+- how long do rasgulla last
+- gpay chalega
+- kya sunday ko khula hai
+- what is the shelf life
+- kya mithai mein colour dalte ho
+- do you ship outside lucknow
+- anything for diabetics
+- diabetes wale kya kha sakte hai
+- is it safe for nut allergy
+human:
+- talk to human
+- i want to talk to a person
+- call me
+- koi insaan se baat karao
+- manager se baat karni hai
+- customer care number
+- agent please
+- real person
+- talk to team
+- mujhe call karo
+- can someone call me back
+- baat karni hai kisi se
+- speak to someone
+- i want to speak with your staff
+- koi hai jo baat kare
+bulk_order:
+- bulk order
+- wedding ke liye 50 kg mithai
+- corporate diwali gifting
+- we need 200 gift boxes for employees
+- shaadi ka order
+- party order for 100 people
+- office ke liye gift hampers chahiye
+- custom boxes with company logo
+- wholesale rate
+- 20 kg laddoo for an event
+complaint:
+- sweets were stale
+- mithai kharab nikli
+- wrong item delivered
+- packet toota hua tha
+- payment kat gaya par order nahi hua
+- very bad service
+- gulab jamun khatte the
+- delivery boy was rude
+- money debited but order not confirmed
+- item missing in my order
+- i want a refund for damaged box
+- quality achhi nahi thi
+- galat item mila
+- kharab mithai mili
+- mithai basi thi
+- received the wrong sweets
+thanks:
+- thanks
+- thank you
+- dhanyavaad
+- shukriya
+- ok thanks
+- great thank you
+- bahut badhiya
+- ok
+- theek hai
+- 👍
+- super
+- perfect
+- dhanyawad
+- bahut shukriya ji
+- thanks bhaiya
